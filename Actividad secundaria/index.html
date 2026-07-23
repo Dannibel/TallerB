@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica del documento y conexión con la hoja de estilos. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuadrícula mágica | Actividad secundaria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Contenedor principal de toda la actividad. -->
+  <main class="page-shell">
+    <!-- Encabezado con el nombre y la regla principal del desafío. -->
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Desafío de lógica · Secundaria</p>
+        <h1>La cuadrícula<br><em>mágica</em></h1>
+        <p class="lead">Coloca los números del 1 al 4 sin repetirlos en ninguna fila, columna ni diagonal.</p>
+      </div>
+      <div class="rule-mark" aria-label="Cuadrícula de 4 por 4">
+        <span>4</span><small>×</small><span>4</span>
+      </div>
+    </header>
+
+    <!-- Zona de instrucciones, grilla, mensajes y botones. -->
+    <section class="workspace" aria-labelledby="grid-title">
+      <div class="instructions">
+        <p class="kicker">Tu misión</p>
+        <h2 id="grid-title">Completa el patrón</h2>
+        <p>Escribe un número del 1 al 4 en cada casilla. Las casillas grises ya están decididas. Observa las señales de color mientras pruebas tus ideas.</p>
+        <!-- Explica el significado de los colores de la grilla. -->
+        <div class="legend" aria-label="Leyenda de estados">
+          <span><i class="swatch swatch-fixed"></i>Fija</span>
+          <span><i class="swatch swatch-error"></i>Repetida</span>
+          <span><i class="swatch swatch-valid"></i>Completa</span>
+        </div>
+      </div>
+
+      <div class="grid-area">
+        <!-- La grilla contiene 3 valores fijos y 13 campos editables. -->
+        <div class="grid-frame" aria-label="Cuadrícula mágica 4 por 4">
+          <div class="magic-grid" id="magic-grid">
+            <!-- data-row y data-col identifican la posición de cada casilla. -->
+            <div class="grid-cell fixed" data-row="1" data-col="1"><span>1</span></div>
+            <label class="grid-cell"><span class="sr-only">Fila 1, columna 2</span><input data-row="1" data-col="2" inputmode="numeric" maxlength="1" aria-label="Fila 1, columna 2"></label>
+            <label class="grid-cell"><span class="sr-only">Fila 1, columna 3</span><input data-row="1" data-col="3" inputmode="numeric" maxlength="1" aria-label="Fila 1, columna 3"></label>
+            <label class="grid-cell"><span class="sr-only">Fila 1, columna 4</span><input data-row="1" data-col="4" inputmode="numeric" maxlength="1" aria-label="Fila 1, columna 4"></label>
+
+            <label class="grid-cell"><span class="sr-only">Fila 2, columna 1</span><input data-row="2" data-col="1" inputmode="numeric" maxlength="1" aria-label="Fila 2, columna 1"></label>
+            <div class="grid-cell fixed" data-row="2" data-col="2"><span>2</span></div>
+            <label class="grid-cell"><span class="sr-only">Fila 2, columna 3</span><input data-row="2" data-col="3" inputmode="numeric" maxlength="1" aria-label="Fila 2, columna 3"></label>
+            <label class="grid-cell"><span class="sr-only">Fila 2, columna 4</span><input data-row="2" data-col="4" inputmode="numeric" maxlength="1" aria-label="Fila 2, columna 4"></label>
+
+            <label class="grid-cell"><span class="sr-only">Fila 3, columna 1</span><input data-row="3" data-col="1" inputmode="numeric" maxlength="1" aria-label="Fila 3, columna 1"></label>
+            <label class="grid-cell"><span class="sr-only">Fila 3, columna 2</span><input data-row="3" data-col="2" inputmode="numeric" maxlength="1" aria-label="Fila 3, columna 2"></label>
+            <div class="grid-cell fixed" data-row="3" data-col="3"><span>3</span></div>
+            <label class="grid-cell marker-cell"><span class="marker">X</span><input data-row="3" data-col="4" inputmode="numeric" maxlength="1" aria-label="Valor de X, fila 3, columna 4"></label>
+
+            <label class="grid-cell"><span class="sr-only">Fila 4, columna 1</span><input data-row="4" data-col="1" inputmode="numeric" maxlength="1" aria-label="Fila 4, columna 1"></label>
+            <label class="grid-cell"><span class="sr-only">Fila 4, columna 2</span><input data-row="4" data-col="2" inputmode="numeric" maxlength="1" aria-label="Fila 4, columna 2"></label>
+            <label class="grid-cell"><span class="sr-only">Fila 4, columna 3</span><input data-row="4" data-col="3" inputmode="numeric" maxlength="1" aria-label="Fila 4, columna 3"></label>
+            <label class="grid-cell marker-cell"><span class="marker">Y</span><input data-row="4" data-col="4" inputmode="numeric" maxlength="1" aria-label="Valor de Y, fila 4, columna 4"></label>
+          </div>
+        </div>
+        <!-- Mensaje actualizado por JavaScript según el estado del tablero. -->
+        <p class="grid-status" id="grid-status" aria-live="polite">Cada casilla espera un número del 1 al 4.</p>
+        <!-- Guardar se habilita solo cuando la solución es válida. -->
+        <div class="actions">
+          <button class="button button-primary" id="save-attempt" type="button" disabled>Guardar este intento</button>
+          <button class="button button-quiet" id="new-attempt" type="button">Nuevo intento</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historial de intentos y espacio para la reflexión final. -->
+    <section class="attempts-section" aria-labelledby="attempts-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Tu registro</p>
+          <h2 id="attempts-title">Intentos guardados</h2>
+        </div>
+        <span class="attempt-count" id="attempt-count">0 intentos</span>
+      </div>
+      <!-- JavaScript agrega aquí cada intento guardado. -->
+      <div class="attempts-table-wrap">
+        <table class="attempts-table">
+          <thead><tr><th scope="col">Intento</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">X + Y</th></tr></thead>
+          <tbody id="attempts-list"><tr class="empty-row"><td colspan="4">Todavía no hay intentos. Tu primera combinación aparecerá aquí.</td></tr></tbody>
+        </table>
+      </div>
+      <label class="reflection-label" for="reflection">Para pensar</label>
+      <textarea id="reflection" rows="4" placeholder="¿Cuál fue el mayor valor de X+Y que lograste? ¿Por qué crees que no se puede lograr uno más grande?"></textarea>
+    </section>
+  </main>
+  <!-- El script se carga al final para que todos los elementos ya existan. -->
+  <script src="script.js"></script>
+</body>
+</html>

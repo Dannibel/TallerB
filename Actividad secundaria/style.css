@@ -1,0 +1,47 @@
+/* Colores, tamaños y medidas reutilizadas en toda la página. */
+:root {
+  --ink: #202b2d;
+  --muted: #687679;
+  --paper: #f5f1e8;
+  --panel: #fffdf8;
+  --line: #d7ddd8;
+  --coral: #e2644c;
+  --coral-dark: #b84738;
+  --teal: #2d8981;
+  --teal-soft: #d8eeea;
+  --red-soft: #ffd8d0;
+  --fixed: #e0e3df;
+  --yellow: #f2c55c;
+  --cell-size: clamp(54px, 11vw, 94px);
+}
+
+/* Hace que el ancho incluya el borde y el relleno de cada elemento. */
+* { box-sizing: border-box; }
+/* Estilos generales y fondo decorativo de la actividad. */
+body { margin: 0; min-width: 320px; color: var(--ink); background: var(--paper); font-family: Georgia, 'Times New Roman', serif; }
+body::before { position: fixed; inset: 0; z-index: -1; content: ''; background: radial-gradient(circle at 5% 0%, rgba(242, 197, 92, .3), transparent 28%), radial-gradient(circle at 95% 85%, rgba(45, 137, 129, .17), transparent 34%); pointer-events: none; }
+/* Limita el contenido y lo centra en pantallas grandes. */
+.page-shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 44px 0 76px; }
+/* Distribución del encabezado y de las secciones principales. */
+.hero, .workspace, .section-heading { display: flex; justify-content: space-between; gap: 30px; }
+.hero { align-items: flex-end; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.kicker { margin: 0 0 10px; color: var(--coral-dark); font: bold .72rem 'Trebuchet MS', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; } h1 { margin-bottom: 15px; font-size: clamp(3.1rem, 8vw, 6.4rem); font-weight: normal; line-height: .83; } h1 em { color: var(--coral); font-style: normal; } h2 { margin-bottom: 12px; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: normal; }
+.lead { max-width: 520px; margin-bottom: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.5; }
+.rule-mark { display: flex; align-items: center; gap: 8px; padding: 20px 24px; border: 1px solid var(--ink); transform: rotate(4deg); font-size: 2.7rem; line-height: 1; } .rule-mark small { color: var(--coral); font-size: 1.4rem; }
+.workspace { align-items: center; padding: 52px 0; border-bottom: 1px solid var(--line); } .instructions { width: min(310px, 100%); } .instructions p:not(.kicker) { color: var(--muted); line-height: 1.55; }
+.legend { display: grid; gap: 9px; margin-top: 24px; color: var(--muted); font: .73rem 'Trebuchet MS', sans-serif; } .legend span { display: flex; align-items: center; gap: 8px; } .swatch { width: 14px; height: 14px; border: 1px solid var(--line); } .swatch-fixed { background: var(--fixed); } .swatch-error { border-color: var(--coral); background: var(--red-soft); } .swatch-valid { border-color: var(--teal); background: var(--teal-soft); }
+/* Construye la cuadrícula 4x4 con casillas cuadradas. */
+.grid-area { display: grid; justify-items: center; } .grid-frame { padding: 10px; background: var(--ink); box-shadow: 13px 13px 0 rgba(45, 137, 129, .18); } .magic-grid { display: grid; grid-template-columns: repeat(4, var(--cell-size)); grid-template-rows: repeat(4, var(--cell-size)); gap: 2px; background: var(--ink); }
+/* Estados visuales: fija, repetida, completa y casilla seleccionada. */
+.grid-cell { position: relative; display: grid; place-items: center; width: var(--cell-size); height: var(--cell-size); background: var(--panel); transition: background .18s, box-shadow .18s; } .grid-cell input { width: 100%; height: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font: 2rem Georgia, serif; text-align: center; } .grid-cell input:focus { box-shadow: inset 0 0 0 4px var(--yellow); } .grid-cell.fixed { background: var(--fixed); color: #66706e; font-size: 2rem; } .grid-cell.is-error { background: var(--red-soft); box-shadow: inset 0 0 0 3px var(--coral); } .grid-cell.is-valid { background: var(--teal-soft); box-shadow: inset 0 0 0 3px var(--teal); }
+.marker { position: absolute; top: 5px; right: 7px; color: var(--coral-dark); font: bold .62rem 'Trebuchet MS', sans-serif; letter-spacing: .08em; pointer-events: none; } .marker-cell input { padding-top: 5px; }
+/* Mensajes de estado y controles de la actividad. */
+.grid-status { min-height: 1.2em; margin: 22px 0 16px; color: var(--muted); font: .78rem 'Trebuchet MS', sans-serif; text-align: center; } .grid-status.is-ready { color: var(--teal); font-weight: bold; } .grid-status.is-error { color: var(--coral-dark); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .button { padding: 13px 18px; border: 0; border-radius: 2px; font: bold .75rem 'Trebuchet MS', sans-serif; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: transform .18s, background .18s, opacity .18s; } .button:hover:not(:disabled) { transform: translateY(-2px); } .button-primary { color: #fffdf8; background: var(--coral); } .button-primary:hover:not(:disabled) { background: var(--coral-dark); } .button-primary:disabled { cursor: not-allowed; opacity: .38; } .button-quiet { color: var(--ink); background: transparent; border: 1px solid var(--ink); }
+/* Tabla de intentos y área de respuesta reflexiva. */
+.attempts-section { padding-top: 38px; } .section-heading { align-items: baseline; margin-bottom: 20px; } .section-heading h2 { margin-bottom: 0; } .attempt-count { color: var(--muted); font: .75rem 'Trebuchet MS', sans-serif; } .attempts-table-wrap { overflow-x: auto; } .attempts-table { width: 100%; border-collapse: collapse; background: rgba(255, 253, 248, .62); font-size: .98rem; } th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; } th { color: var(--muted); font: bold .68rem 'Trebuchet MS', sans-serif; letter-spacing: .1em; text-transform: uppercase; } td:not(:first-child) { font-size: 1.15rem; } th:last-child, td:last-child { color: var(--coral-dark); font-weight: bold; } .empty-row td { color: var(--muted); font-size: .88rem !important; font-style: italic; }
+/* Ajustes para que la grilla funcione en tabletas y teléfonos. */
+.reflection-label { display: block; margin: 32px 0 10px; color: var(--coral-dark); font: bold .72rem 'Trebuchet MS', sans-serif; letter-spacing: .14em; text-transform: uppercase; } textarea { display: block; width: 100%; min-height: 106px; padding: 14px; border: 1px solid var(--line); outline: 0; resize: vertical; color: var(--ink); background: rgba(255, 253, 248, .72); font: 1rem Georgia, serif; line-height: 1.5; } textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); } .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+@media (max-width: 760px) { .page-shell { width: min(100% - 28px, 1080px); padding-top: 28px; } .hero, .workspace { display: block; } .rule-mark { width: fit-content; margin: 28px 0 0 auto; } .instructions { width: auto; margin-bottom: 38px; } .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; } }
+@media (max-width: 430px) { :root { --cell-size: calc((100vw - 62px) / 4); } .grid-frame { padding: 6px; } .grid-cell input, .grid-cell.fixed { font-size: 1.55rem; } .actions { align-items: stretch; flex-direction: column; width: 100%; } .button { width: 100%; } }
