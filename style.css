@@ -1,0 +1,85 @@
+:root {
+  --ink: #17221f;
+  --muted: #67736d;
+  --paper: #f4f0e7;
+  --panel: #fffdf7;
+  --line: #d9d7cb;
+  --coral: #ef684f;
+  --coral-dark: #c74b38;
+  --teal: #3c8f88;
+  --teal-soft: #dcecea;
+  --yellow: #f2c85b;
+  --cell-size: clamp(25px, 4.1vw, 45px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(circle at 10% 5%, rgba(242, 200, 91, .28), transparent 31%), radial-gradient(circle at 90% 95%, rgba(60, 143, 136, .16), transparent 30%);
+  pointer-events: none;
+}
+
+.game-shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 70px; }
+.hero, .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.hero { border-bottom: 1px solid var(--line); padding-bottom: 30px; }
+.eyebrow { margin: 0 0 8px; color: var(--coral-dark); font-family: 'Trebuchet MS', sans-serif; font-size: .72rem; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1 { max-width: 650px; margin-bottom: 12px; font-size: clamp(2.7rem, 6vw, 5.7rem); font-weight: normal; line-height: .9; letter-spacing: 0; }
+h2 { margin-bottom: 0; font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: normal; }
+.intro { max-width: 610px; margin-bottom: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.55; }
+.goal-badge { display: grid; min-width: 120px; padding: 14px; border: 1px solid var(--ink); border-radius: 50%; aspect-ratio: 1; place-content: center; text-align: center; transform: rotate(5deg); font-family: 'Trebuchet MS', sans-serif; font-size: .7rem; }
+.goal-number { color: var(--coral); font-family: Georgia, serif; font-size: 2.5rem; line-height: 1; }
+.dice-panel, .race-panel { padding: 34px 0; }
+.dice-panel { border-bottom: 1px solid var(--line); }
+.result-box { display: flex; align-items: baseline; gap: 10px; min-width: 116px; padding: 8px 14px; border-left: 3px solid var(--yellow); }
+.result-label, .die-label, .legend, .horse-count, .status { font-family: 'Trebuchet MS', sans-serif; }
+.result-label { color: var(--muted); font-size: .75rem; text-transform: uppercase; }
+.result-box strong { font-size: 2rem; }
+.dice-stage { display: flex; align-items: center; justify-content: center; gap: 40px; min-height: 250px; padding: 22px 0 10px; }
+.die-wrap { display: grid; justify-items: center; gap: 16px; }
+.die-label { color: var(--muted); font-size: .75rem; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+.plus { color: var(--coral); font-size: 2.5rem; }
+.scene { width: 100px; height: 100px; perspective: 1000px; }
+.cube { position: relative; width: 100px; height: 100px; transform-style: preserve-3d; transition: transform 2s ease-out; }
+.face { position: absolute; display: grid; width: 100px; height: 100px; padding: 16px; border: 2px solid rgba(23, 34, 31, .18); border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 5px rgba(255,255,255,.42); grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.front { transform: translateZ(50px); } .back { transform: rotateY(180deg) translateZ(50px); } .right { transform: rotateY(90deg) translateZ(50px); } .left { transform: rotateY(-90deg) translateZ(50px); } .top { transform: rotateX(90deg) translateZ(50px); } .bottom { transform: rotateX(-90deg) translateZ(50px); }
+.pip { align-self: center; justify-self: center; width: 13px; height: 13px; border-radius: 50%; background: var(--coral); }
+.roll-button { display: block; margin: 4px auto 0; padding: 14px 27px; border: 0; border-radius: 2px; color: #fffdf7; background: var(--coral); cursor: pointer; font: bold .85rem 'Trebuchet MS', sans-serif; letter-spacing: .04em; text-transform: uppercase; transition: background .2s, transform .2s; }
+.roll-button:hover:not(:disabled) { background: var(--coral-dark); transform: translateY(-2px); }
+.roll-button:disabled { cursor: wait; opacity: .55; }
+.status { min-height: 1.3em; margin: 14px 0 0; color: var(--muted); text-align: center; font-size: .82rem; }
+.race-heading { align-items: end; margin-bottom: 22px; }
+.legend { color: var(--muted); font-size: .74rem; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--teal); }
+.race-track { display: grid; gap: 9px; overflow-x: auto; padding-bottom: 8px; }
+.lane { display: grid; grid-template-columns: 45px minmax(500px, 1fr) 72px; align-items: center; gap: 10px; min-width: 700px; }
+.horse-number { color: var(--coral-dark); font: bold 1rem 'Trebuchet MS', sans-serif; text-align: right; }
+.cells { display: grid; grid-template-columns: repeat(20, minmax(25px, 1fr)); height: 38px; gap: 3px; }
+.cell { position: relative; border: 1px solid var(--line); background: rgba(255,255,255,.5); }
+.cell:first-child { border-left: 3px solid var(--teal); }
+.cell.is-occupied { background: var(--teal); }
+.cell.is-occupied::after { position: absolute; inset: 6px; border-radius: 50%; background: var(--yellow); content: ''; }
+.horse-count { color: var(--muted); font-size: .72rem; white-space: nowrap; }
+.lane.is-winner .horse-number, .lane.is-winner .horse-count { color: var(--coral-dark); font-weight: bold; }
+
+@media (max-width: 650px) {
+  .game-shell { width: min(100% - 28px, 1180px); padding-top: 25px; }
+  .hero { align-items: flex-start; }
+  .goal-badge { min-width: 86px; font-size: .6rem; }
+  .goal-number { font-size: 1.9rem; }
+  .dice-stage { gap: 18px; }
+  .race-heading { display: block; }
+  .legend { margin-top: 12px; }
+}

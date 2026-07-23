@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrera de probabilidades</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Laboratorio de probabilidad</p>
+        <h1>Carrera de caballos</h1>
+        <p class="intro">Lanza dos dados y observa cómo la suma de sus resultados cambia las probabilidades de la pista.</p>
+      </div>
+      <div class="goal-badge" aria-label="Meta a 20 avances">
+        <span class="goal-number">20</span>
+        <span>avances para ganar</span>
+      </div>
+    </header>
+
+    <section class="dice-panel" aria-labelledby="dice-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Turno actual</p>
+          <h2 id="dice-title">Dos dados, una suma</h2>
+        </div>
+        <div class="result-box" aria-live="polite">
+          <span class="result-label">Suma</span>
+          <strong id="sum-result">-</strong>
+        </div>
+      </div>
+
+      <div class="dice-stage">
+        <div class="die-wrap">
+          <span class="die-label">Dado 1</span>
+          <div class="scene" aria-label="Dado 1">
+            <div class="cube" id="cube-one">
+              <div class="face front" data-value="1"></div>
+              <div class="face back" data-value="6"></div>
+              <div class="face right" data-value="2"></div>
+              <div class="face left" data-value="5"></div>
+              <div class="face top" data-value="3"></div>
+              <div class="face bottom" data-value="4"></div>
+            </div>
+          </div>
+        </div>
+        <div class="plus" aria-hidden="true">+</div>
+        <div class="die-wrap">
+          <span class="die-label">Dado 2</span>
+          <div class="scene" aria-label="Dado 2">
+            <div class="cube" id="cube-two">
+              <div class="face front" data-value="1"></div>
+              <div class="face back" data-value="6"></div>
+              <div class="face right" data-value="2"></div>
+              <div class="face left" data-value="5"></div>
+              <div class="face top" data-value="3"></div>
+              <div class="face bottom" data-value="4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="roll-button" id="roll-button" type="button">Lanzar dados</button>
+      <p class="status" id="status" aria-live="polite">Pulsa el botón para comenzar la carrera.</p>
+    </section>
+
+    <section class="race-panel" aria-labelledby="race-title">
+      <div class="section-heading race-heading">
+        <div>
+          <p class="eyebrow">La pista</p>
+          <h2 id="race-title">¿Qué suma llegará primero?</h2>
+        </div>
+        <div class="legend"><span class="legend-dot"></span> Cada lanzamiento mueve una casilla</div>
+      </div>
+      <div class="race-track" id="race-track"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
